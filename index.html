@@ -120,13 +120,14 @@
       gap: 10px;
     }
 
+    /* Clean Title Pill (Vertical Brass Bars Removed) */
     .market-banner-pill {
-      position: relative;
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
       background: linear-gradient(180deg, #130d1c 0%, #231833 50%, #160f21 100%);
-      padding: 6px 22px;
+      padding: 6px 16px;
       border-radius: 99px;
       border: 4px solid var(--copper-mid);
       outline: 2px solid #291103;
@@ -135,20 +136,6 @@
         inset 0 0 0 1.5px var(--copper-light),
         0 4px 8px rgba(0, 0, 0, 0.6);
     }
-    .market-banner-pill::before,
-    .market-banner-pill::after {
-      content: "";
-      position: absolute;
-      top: -5px;
-      bottom: -5px;
-      width: 8px;
-      background: linear-gradient(180deg, #fff099 0%, var(--brass-ring) 50%, #9e6308 100%);
-      border: 1.5px solid #361904;
-      border-radius: 4px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-    }
-    .market-banner-pill::before { left: 10px; }
-    .market-banner-pill::after { right: 10px; }
 
     .banner-title {
       font-family: 'Lilita One', cursive, sans-serif;
@@ -182,18 +169,19 @@
       display: none;
     }
 
-    /* Primary 2-Mode Switcher: Active Inventory vs. Monsterpedia */
+    /* Primary 3-Mode Switcher: Active Inventory / Monsterpedia / Breeding */
     .mode-switcher-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
     .mode-tab-btn {
       font-family: 'Lilita One', cursive, sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 11px;
       cursor: pointer;
       color: #f5e6d3;
@@ -248,6 +236,7 @@
       border-radius: 10px;
       cursor: pointer;
       color: #ffffff;
+      text-decoration: none;
       background: linear-gradient(180deg, var(--stone-top) 0%, var(--stone-mid) 55%, var(--stone-bot) 100%);
       border: 2px solid var(--stone-hi);
       outline: 2px solid var(--stone-edge);
@@ -321,7 +310,7 @@
       gap: 16px;
     }
 
-    /* Island Category Sub-Bar (Used in Monsterpedia & Inventory Filtering) */
+    /* Island Category Sub-Bar */
     .island-sub-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -461,6 +450,7 @@
 
     .sale-badge {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       font-family: 'Lilita One', cursive, sans-serif;
@@ -480,10 +470,12 @@
         1px -1px 0 #3d0303,
         -1px 1px 0 #3d0303,
         1px 1px 0 #3d0303;
+      text-align: center;
     }
 
     .green-pill-badge {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       font-family: 'Lilita One', cursive, sans-serif;
@@ -497,6 +489,26 @@
       padding: 1px 10px;
       border-radius: 99px;
       text-shadow: 0 1px 0 #0b2901;
+      text-align: center;
+    }
+
+    .gold-pill-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lilita One', cursive, sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold-bot) 100%);
+      border: 1.5px solid #fff3a1;
+      outline: 1.5px solid #422100;
+      padding: 1px 10px;
+      border-radius: 99px;
+      text-shadow: 0 1px 0 #422100;
+      text-align: center;
     }
 
     .queue-well {
@@ -903,7 +915,7 @@
     }
 
     /* ============================================================
-       VIEW 2: MONSTERPEDIA (BOOK OF MONSTERS / MARKET CATALOG GRID)
+       VIEW 2: MONSTERPEDIA
     ============================================================ */
     .monsterpedia-grid {
       display: grid;
@@ -961,7 +973,6 @@
       flex: 1;
     }
 
-    /* Common / Rare / Epic Preview Switcher inside Monsterpedia Wublin Cards */
     .tier-selector-bar {
       display: inline-flex;
       width: 100%;
@@ -1008,7 +1019,6 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
     }
 
-    /* Compact Egg Preview Well inside Monsterpedia Card */
     .pedia-eggs-well {
       background: radial-gradient(circle at 50% 45%, var(--wood-well-glow) 0%, var(--wood-well-inner) 90%);
       border: 2px solid #1a0b03;
@@ -1042,14 +1052,11 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .pedia-mini-egg-icon img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-    }
+    .pedia-mini-egg-icon img,
     .pedia-mini-egg-icon svg {
       width: 24px;
       height: 24px;
+      object-fit: contain;
     }
 
     .pedia-mini-egg-text {
@@ -1067,6 +1074,177 @@
       flex-direction: column;
       gap: 6px;
       margin-top: auto;
+    }
+
+    /* ============================================================
+       VIEW 3: BREEDING LOOKUP TAB
+    ============================================================ */
+    .breeding-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .chip-strip-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #f5dec9;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .breeding-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .breeding-chip {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff5e6;
+      background: var(--wood-well-inner);
+      border: 1.5px solid #995c33;
+      border-radius: 9px;
+      padding: 4px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      transition: all 0.1s;
+    }
+    .breeding-chip:hover {
+      border-color: var(--brass-ring);
+      background: #3d2010;
+    }
+
+    .breeding-result-board {
+      background: linear-gradient(180deg, var(--wood-frame-top) 0%, var(--wood-frame-mid) 50%, var(--wood-frame-bot) 100%);
+      border: 3px solid var(--wood-bevel-hi);
+      outline: 2.5px solid var(--wood-frame-edge);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 225, 190, 0.4),
+        inset 0 -4px 0 #2b1407,
+        0 10px 22px rgba(0, 0, 0, 0.65);
+    }
+
+    .breeding-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .breeding-combo-well {
+      background: radial-gradient(circle at 50% 42%, var(--wood-well-glow) 0%, var(--wood-well-inner) 90%);
+      border: 2.5px solid #1a0b03;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.85), 0 1px 0 var(--wood-bevel-hi);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .parent-card {
+      background: linear-gradient(180deg, #7d4722 0%, #573015 100%);
+      border: 2.5px solid #a16237;
+      outline: 2px solid #1f0d04;
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 124px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: inset 0 1.5px 0 rgba(255, 225, 190, 0.35), 0 5px 10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.08s, border-color 0.12s;
+    }
+    .parent-card:hover {
+      border-color: var(--brass-ring);
+      transform: translateY(-1px);
+    }
+
+    .parent-img-box {
+      width: 68px;
+      height: 68px;
+      background: radial-gradient(circle at 50% 45%, var(--wood-well-glow) 0%, var(--wood-well-inner) 88%);
+      border: 2px solid #1c0c04;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.8);
+    }
+    .parent-img-box img,
+    .parent-img-box svg {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .combo-symbol {
+      font-family: 'Lilita One', cursive, sans-serif;
+      font-size: 2rem;
+      color: var(--brass-ring);
+      text-shadow: 0 3px 0 #2b1407, 0 5px 10px rgba(0, 0, 0, 0.65);
+      user-select: none;
+    }
+
+    .alt-combos-well {
+      background: radial-gradient(circle at 50% 40%, var(--wood-well-glow) 0%, var(--wood-well-inner) 92%);
+      border: 2px solid #1a0b03;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.8), 0 1px 0 var(--wood-bevel-hi);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alt-combo-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .alt-combo-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #6e3d1c 0%, #4a2610 100%);
+      border: 1.5px solid #995c33;
+      outline: 1.5px solid #1a0b03;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff5e6;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    .breeding-note-box {
+      background: rgba(24, 13, 6, 0.55);
+      border: 1.5px solid #995c33;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      color: #f5dec9;
+      line-height: 1.35;
     }
 
     .empty-status-board {
@@ -1145,7 +1323,7 @@
         gap: 8px;
       }
       .market-banner-pill {
-        padding: 4px 18px;
+        padding: 4px 14px;
       }
       .banner-title {
         font-size: 1.02rem;
@@ -1171,13 +1349,15 @@
         font-size: 0.74rem;
       }
       .mode-switcher-tabs {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        display: flex;
+        flex-wrap: wrap;
         gap: 6px;
       }
       .mode-tab-btn {
-        padding: 7px 8px;
-        font-size: 0.8rem;
+        flex: 1 1 calc(33.333% - 6px);
+        min-width: 96px;
+        padding: 6px 6px;
+        font-size: 0.76rem;
       }
       .island-sub-tabs {
         display: grid;
@@ -1211,13 +1391,16 @@
         <button class="game-btn mobile-menu-btn" onclick="toggleMobileMenu()">Menu</button>
       </div>
 
-      <!-- Primary 2-View Navigation: Active Inventory vs. Monsterpedia -->
+      <!-- Primary 3-View Navigation: Active Inventory / Monsterpedia / Breeding -->
       <nav class="mode-switcher-tabs">
         <button class="mode-tab-btn active" data-view="inventory" onclick="switchViewMode('inventory')" id="navInventoryBtn">
-          Active Inventory (0)
+          Inventory (0)
         </button>
         <button class="mode-tab-btn" data-view="monsterpedia" onclick="switchViewMode('monsterpedia')" id="navMonsterpediaBtn">
           Monsterpedia
+        </button>
+        <button class="mode-tab-btn" data-view="breeding" onclick="switchViewMode('breeding')" id="navBreedingBtn">
+          Breeding
         </button>
       </nav>
 
@@ -1257,7 +1440,7 @@
       { id: "adults-adult_galvana", name: "Adult Galvana", time: "31 days (Jul)", eggs: [["Kayna",3], ["Glowl",2], ["Flowah",2], ["Stogg",2], ["Phangler",2], ["Boskus",2], ["Barrb",1], ["Floogull",1], ["Whaddle",2], ["Woolabee",1], ["Repatillo",1], ["Rootitoot",1], ["Sooza",1], ["Thrumble",1], ["Ziggurab",1], ["Wynq",1], ["Tring",1], ["Sneyser",1], ["Hoola",1], ["Rare 4E Plant Flex",1], ["Rare 4E Cold Flex",1], ["Rare 4E Air Flex",1], ["Rare 4E Water Flex",1], ["Rare 4E Earth Flex",1]] }
     ];
 
-    // Rare & Epic Wublin Recipes (stored cleanly on Wublin objects without bloating the list)
+    // Rare & Epic Wublin Recipes
     const WUBLIN_RARE_RECIPES = {
       "brump": [["Rare Furcorn",3], ["Rare Fwog",1]],
       "zynth": [["Rare T-Rox",1], ["Rare Congle",1], ["Rare Maw",1], ["Rare Drumpler",1], ["Rare Oaktopus",1], ["Rare Pango",1]],
@@ -1304,16 +1487,118 @@
       "monculus": [["Epic Entbrat",1], ["Epic Deedge",1], ["Epic Riff",1], ["Epic Shellbeat",1], ["Epic Quarrister",1], ["Epic T-Rox",1], ["Epic Bowgart",1], ["Epic Spunge",1], ["Epic PomPom",1], ["Epic Reedling",1]]
     };
 
+    // Built-In Verified Breeding Combinations (Naturals, Fire, Core Ethereals, Core Seasonals, Shugabush, Natural Mythicals)
+    const BREEDING_DB = {
+      // Natural & Fire Singles
+      "Noggin":     { kind: "Natural Single", islands: "Plant, Air, Water, Earth, Fire Haven", combo: null, note: "Single-element monster. Incubate directly from the Market or use Natural breeding combos." },
+      "Mammott":    { kind: "Natural Single", islands: "Plant, Cold, Air, Earth, Fire Oasis", combo: null, note: "Single-element monster. Incubate directly from the Market or use Natural breeding combos." },
+      "Toe Jammer": { kind: "Natural Single", islands: "Plant, Cold, Air, Water, Fire Oasis", combo: null, note: "Single-element monster. Incubate directly from the Market or use Natural breeding combos." },
+      "Potbelly":   { kind: "Natural Single", islands: "Plant, Cold, Water, Earth, Fire Haven", combo: null, note: "Single-element monster. Incubate directly from the Market or use Natural breeding combos." },
+      "Tweedle":    { kind: "Natural Single", islands: "Cold, Air, Water, Earth, Fire Haven, Fire Oasis", combo: null, note: "Single-element monster. Incubate directly from the Market or use Natural breeding combos." },
+      "Kayna":      { kind: "Fire Single", islands: "Fire Haven, Fire Oasis, Light, Psychic, Faerie, Bone", combo: null, note: "Single-element Fire monster on Fire/Magical islands (available as an Amber Island Vessel as well)." },
+
+      // Natural Doubles
+      "Drumpler": { kind: "Natural Double", islands: "Plant, Air, Earth", combo: ["Noggin", "Mammott"], alts: [], note: "Fast fail times (5s Noggin / 2m Mammott)." },
+      "Fwog":     { kind: "Natural Double", islands: "Plant, Air, Water", combo: ["Noggin", "Toe Jammer"], alts: [], note: "Fast fail times (5s Noggin / 1m Toe Jammer)." },
+      "Shrubb":   { kind: "Natural Double", islands: "Plant, Water, Earth", combo: ["Noggin", "Potbelly"], alts: [], note: "Standard Earth + Plant combination." },
+      "Cybop":    { kind: "Natural Double", islands: "Air, Water, Earth", combo: ["Noggin", "Tweedle"], alts: [], note: "Standard Earth + Air combination." },
+      "Maw":      { kind: "Natural Double", islands: "Plant, Cold, Air", combo: ["Mammott", "Toe Jammer"], alts: [], note: "Very fast fail times (1m Toe Jammer / 2m Mammott)." },
+      "Furcorn":  { kind: "Natural Double", islands: "Plant, Cold, Earth", combo: ["Mammott", "Potbelly"], alts: [], note: "Standard Cold + Plant combination." },
+      "Pango":    { kind: "Natural Double", islands: "Cold, Air, Earth", combo: ["Mammott", "Tweedle"], alts: [], note: "Standard Cold + Air combination." },
+      "Oaktopus": { kind: "Natural Double", islands: "Plant, Cold, Water", combo: ["Toe Jammer", "Potbelly"], alts: [], note: "Standard Water + Plant combination." },
+      "Quibble":  { kind: "Natural Double", islands: "Cold, Air, Water", combo: ["Toe Jammer", "Tweedle"], alts: [], note: "Standard Water + Air combination." },
+      "Dandidoo": { kind: "Natural Double", islands: "Cold, Water, Earth", combo: ["Potbelly", "Tweedle"], alts: [], note: "Standard Plant + Air combination." },
+
+      // Natural Triples
+      "Bowgart":  { kind: "Natural Triple", islands: "Plant, Cold", combo: ["Furcorn", "Toe Jammer"], alts: [["Maw", "Potbelly"], ["Oaktopus", "Mammott"]], note: "Works on Plant and Cold Islands." },
+      "Clamble":  { kind: "Natural Triple", islands: "Plant, Earth", combo: ["Furcorn", "Noggin"], alts: [["Drumpler", "Potbelly"], ["Shrubb", "Mammott"]], note: "Works on Plant and Earth Islands." },
+      "Pummel":   { kind: "Natural Triple", islands: "Plant, Water", combo: ["Fwog", "Potbelly"], alts: [["Oaktopus", "Noggin"], ["Shrubb", "Toe Jammer"]], note: "Works on Plant and Water Islands." },
+      "T-Rox":    { kind: "Natural Triple", islands: "Plant, Air", combo: ["Maw", "Noggin"], alts: [["Drumpler", "Toe Jammer"], ["Fwog", "Mammott"]], note: "Works on Plant and Air Islands." },
+      "Congle":   { kind: "Natural Triple", islands: "Cold, Air", combo: ["Maw", "Tweedle"], alts: [["Pango", "Toe Jammer"], ["Quibble", "Mammott"]], note: "Works on Cold and Air Islands." },
+      "Thumpies": { kind: "Natural Triple", islands: "Cold, Earth", combo: ["Furcorn", "Tweedle"], alts: [["Pango", "Potbelly"], ["Dandidoo", "Mammott"]], note: "Works on Cold and Earth Islands." },
+      "Spunge":   { kind: "Natural Triple", islands: "Cold, Water", combo: ["Oaktopus", "Tweedle"], alts: [["Quibble", "Potbelly"], ["Dandidoo", "Toe Jammer"]], note: "Works on Cold and Water Islands." },
+      "Scups":    { kind: "Natural Triple", islands: "Air, Water", combo: ["Fwog", "Tweedle"], alts: [["Quibble", "Noggin"], ["Cybop", "Toe Jammer"]], note: "Works on Air and Water Islands." },
+      "PomPom":   { kind: "Natural Triple", islands: "Air, Earth", combo: ["Drumpler", "Tweedle"], alts: [["Pango", "Noggin"], ["Cybop", "Mammott"]], note: "Works on Air and Earth Islands." },
+      "Reedling": { kind: "Natural Triple", islands: "Water, Earth", combo: ["Shrubb", "Tweedle"], alts: [["Cybop", "Potbelly"], ["Dandidoo", "Noggin"]], note: "Works on Water and Earth Islands." },
+
+      // Natural Quads
+      "Entbrat":    { kind: "Natural Quad", islands: "Plant Island", combo: ["Bowgart", "Noggin"], alts: [["T-Rox", "Potbelly"], ["Clamble", "Toe Jammer"], ["Pummel", "Mammott"]], note: "Bowgart + Noggin minimizes fail time when Noggin hatches. Tip: Entbrat + T-Rox also has a small chance for Ghazt." },
+      "Deedge":     { kind: "Natural Quad", islands: "Cold Island", combo: ["Thumpies", "Toe Jammer"], alts: [["Bowgart", "Tweedle"], ["Congle", "Potbelly"], ["Spunge", "Mammott"]], note: "Triple + Single combinations are the standard path. Breeding with a Rare Deedge guarantees Deedge if you own one." },
+      "Riff":       { kind: "Natural Quad", islands: "Air Island", combo: ["Congle", "Noggin"], alts: [["T-Rox", "Tweedle"], ["Scups", "Mammott"], ["PomPom", "Toe Jammer"]], note: "Congle + Noggin minimizes fail time when Noggin hatches." },
+      "Shellbeat":  { kind: "Natural Quad", islands: "Water Island", combo: ["Spunge", "Noggin"], alts: [["Reedling", "Toe Jammer"], ["Scups", "Potbelly"], ["Pummel", "Tweedle"]], note: "Spunge + Noggin minimizes fail time when Noggin hatches." },
+      "Quarrister": { kind: "Natural Quad", islands: "Earth Island", combo: ["Thumpies", "Noggin"], alts: [["Reedling", "Mammott"], ["PomPom", "Potbelly"], ["Clamble", "Tweedle"]], note: "Thumpies + Noggin minimizes fail time when Noggin hatches." },
+
+      // Fire Doubles
+      "Stogg":    { kind: "Fire Double", islands: "Fire Haven, Faerie, Bone", combo: ["Kayna", "Noggin"], alts: [], note: "Also available as an Amber Island Vessel." },
+      "Flowah":   { kind: "Fire Double", islands: "Fire Haven, Light, Psychic", combo: ["Kayna", "Potbelly"], alts: [], note: "Also available as an Amber Island Vessel." },
+      "Glowl":    { kind: "Fire Double", islands: "Fire Haven, Fire Oasis", combo: ["Kayna", "Tweedle"], alts: [], note: "Also available as an Amber Island Vessel." },
+      "Boskus":   { kind: "Fire Double", islands: "Fire Oasis, Light, Faerie", combo: ["Kayna", "Mammott"], alts: [], note: "Also available as an Amber Island Vessel." },
+      "Phangler": { kind: "Fire Double", islands: "Fire Oasis, Psychic, Bone", combo: ["Kayna", "Toe Jammer"], alts: [], note: "Also available as an Amber Island Vessel." },
+
+      // Fire Triples
+      "Repatillo": { kind: "Fire Triple", islands: "Fire Haven", combo: ["Flowah", "Noggin"], alts: [["Stogg", "Potbelly"], ["Shrubb", "Kayna"]], note: "Fire + Earth + Plant." },
+      "Barrb":     { kind: "Fire Triple", islands: "Fire Haven", combo: ["Flowah", "Tweedle"], alts: [["Glowl", "Potbelly"], ["Dandidoo", "Kayna"]], note: "Fire + Plant + Air." },
+      "Floogull":  { kind: "Fire Triple", islands: "Fire Haven", combo: ["Glowl", "Noggin"], alts: [["Stogg", "Tweedle"], ["Cybop", "Kayna"]], note: "Fire + Earth + Air." },
+      "Wynq":      { kind: "Fire Triple", islands: "Fire Oasis", combo: ["Phangler", "Mammott"], alts: [["Boskus", "Toe Jammer"], ["Maw", "Kayna"]], note: "Fire + Cold + Water." },
+      "Woolabee":  { kind: "Fire Triple", islands: "Fire Oasis", combo: ["Boskus", "Tweedle"], alts: [["Glowl", "Mammott"], ["Pango", "Kayna"]], note: "Fire + Cold + Air." },
+      "Whaddle":   { kind: "Fire Triple", islands: "Fire Oasis", combo: ["Phangler", "Tweedle"], alts: [["Glowl", "Toe Jammer"], ["Quibble", "Kayna"]], note: "Fire + Water + Air." },
+      "Rootitoot": { kind: "Fire Triple", islands: "Psychic Island", combo: ["Flowah", "Toe Jammer"], alts: [["Phangler", "Potbelly"], ["Oaktopus", "Kayna"]], note: "Fire + Plant + Water." },
+      "Sooza":     { kind: "Fire Triple", islands: "Light Island", combo: ["Flowah", "Mammott"], alts: [["Boskus", "Potbelly"], ["Furcorn", "Kayna"]], note: "Fire + Plant + Cold." },
+      "Thrumble":  { kind: "Fire Triple", islands: "Bone Island", combo: ["Phangler", "Noggin"], alts: [["Stogg", "Toe Jammer"], ["Fwog", "Kayna"]], note: "Fire + Earth + Water." },
+      "Ziggurab":  { kind: "Fire Triple", islands: "Faerie Island", combo: ["Boskus", "Noggin"], alts: [["Stogg", "Mammott"], ["Drumpler", "Kayna"]], note: "Fire + Earth + Cold." },
+
+      // Fire Quads
+      "Tring":   { kind: "Fire Quad", islands: "Fire Haven", combo: ["Barrb", "Noggin"], alts: [["Repatillo", "Tweedle"], ["Floogull", "Potbelly"], ["Reedling", "Kayna"]], note: "Fire + Earth + Plant + Air." },
+      "Sneyser": { kind: "Fire Quad", islands: "Fire Oasis", combo: ["Whaddle", "Mammott"], alts: [["Woolabee", "Toe Jammer"], ["Wynq", "Tweedle"], ["Congle", "Kayna"]], note: "Fire + Cold + Water + Air." },
+
+      // Core Ethereals (Single Element on Natural Islands)
+      "Ghazt":    { kind: "Ethereal", islands: "Plant Island", combo: ["Entbrat", "T-Rox"], alts: [["Entbrat", "Bowgart"], ["Entbrat", "Clamble"], ["Entbrat", "Pummel"]], note: "Low breed chance; T-Rox gives the shortest Triple fail time. Wishing Torches improve odds." },
+      "Grumpyre": { kind: "Ethereal", islands: "Cold Island", combo: ["Deedge", "Thumpies"], alts: [["Deedge", "Bowgart"], ["Deedge", "Congle"], ["Deedge", "Spunge"]], note: "Low breed chance; Wishing Torches improve odds." },
+      "Reebro":   { kind: "Ethereal", islands: "Air Island", combo: ["Riff", "T-Rox"], alts: [["Riff", "Scups"], ["Riff", "Congle"], ["Riff", "PomPom"]], note: "Low breed chance; T-Rox gives the shortest Triple fail time. Wishing Torches improve odds." },
+      "Jeeode":   { kind: "Ethereal", islands: "Water Island", combo: ["Shellbeat", "Pummel"], alts: [["Shellbeat", "Scups"], ["Shellbeat", "Spunge"], ["Shellbeat", "Reedling"]], note: "Low breed chance; Wishing Torches improve odds." },
+      "Humbug":   { kind: "Ethereal", islands: "Earth Island", combo: ["Quarrister", "Thumpies"], alts: [["Quarrister", "Clamble"], ["Quarrister", "PomPom"], ["Quarrister", "Reedling"]], note: "Low breed chance; Wishing Torches improve odds." },
+
+      // Core Seasonals & Gobbleygourd
+      "Punkleton":    { kind: "Seasonal", islands: "Plant Island", combo: ["Bowgart", "T-Rox"], alts: [], note: "Only breedable during Spooktacle or out-of-season promotions." },
+      "Yool":         { kind: "Seasonal", islands: "Cold Island", combo: ["Thumpies", "Congle"], alts: [], note: "Only breedable during Festival of Yay or out-of-season promotions." },
+      "Schmoochle":   { kind: "Seasonal", islands: "Air Island", combo: ["Riff", "Tweedle"], alts: [], note: "Only breedable during Season of Love or out-of-season promotions." },
+      "Blabbit":      { kind: "Seasonal", islands: "Water Island", combo: ["Scups", "Spunge"], alts: [], note: "Only breedable during Eggs-Travaganza or out-of-season promotions." },
+      "Hoola":        { kind: "Seasonal", islands: "Air Island, Earth Island", combo: ["PomPom", "Pango"], alts: [], note: "Only breedable during SummerSong or out-of-season promotions." },
+      "Gobbleygourd": { kind: "Seasonal", islands: "Fire Haven, Fire Oasis", combo: ["Glowl", "Kayna"], alts: [], note: "Only breedable during Feast-Ember or out-of-season promotions." },
+
+      // Shugabush & Natural Mythicals
+      "Shugabush":  { kind: "Shugafam", islands: "Plant Island", combo: ["Bowgart", "Clamble"], alts: [], note: "Also reachable as a starting monster on Shugabush Island." },
+      "G'joob":     { kind: "Mythical", islands: "Plant Island", combo: ["T-Rox", "Pummel"], alts: [], note: "Also breedable on Mythical Island with Cataliszt for Dreamythicals." },
+      "Strombonin": { kind: "Mythical", islands: "Cold Island", combo: ["Spunge", "Bowgart"], alts: [], note: "Cold Island Mythical." },
+      "Yawstrich":  { kind: "Mythical", islands: "Air Island", combo: ["T-Rox", "Scups"], alts: [], note: "Air Island Mythical." },
+      "Anglow":     { kind: "Mythical", islands: "Water Island", combo: ["Scups", "Pummel"], alts: [], note: "Water Island Mythical." },
+      "Hyehehe":    { kind: "Mythical", islands: "Earth Island", combo: ["Thumpies", "PomPom"], alts: [], note: "Earth Island Mythical." }
+    };
+
     // UI Navigation State
-    let viewMode = "inventory";       // "inventory" | "monsterpedia"
+    let viewMode = "inventory";       // "inventory" | "monsterpedia" | "breeding"
     let pediaTab = "wublins";         // "wublins" | "celestials" | "adults" | "amber"
     let invIslandFilter = "all";      // "all" | "wublins" | "celestials" | "adults" | "amber"
     let pediaPreviewTiers = {};       // monsterId -> "common" | "rare" | "epic"
+    let breedingQuery = "";           // Current search text in Breeding tab
+    let breedingWikiCache = {};       // lowercased query -> { title, combos, note, loading, notFound }
 
     let state = loadState();
 
     function safeFilename(name) {
       return name.trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeJsStr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     function toggleMobileMenu() {
@@ -1343,7 +1628,6 @@
           parsed.inventory = Array.isArray(parsed.inventory) ? parsed.inventory : [];
           return parsed;
         }
-        // Migrate any active items from v1 if present, otherwise start with a 100% clean slate
         const legacyRaw = localStorage.getItem(LEGACY_KEY);
         if (legacyRaw) {
           const leg = JSON.parse(legacyRaw);
@@ -1477,7 +1761,6 @@
       if (elemKey === "Bone") {
         return `<path d="M${cx-2.5},${cy-2} L${cx+2.5},${cy+2} M${cx-2.5},${cy+2} L${cx+2.5},${cy-2}" stroke="#f5f5f4" stroke-width="1.8" stroke-linecap="round"/>`;
       }
-      // Mythical crescent
       return `<path d="M${cx+1.5},${cy-3.2} A3.4,3.4 0 1,0 ${cx+1.5},${cy+3.2} A2.6,2.6 0 1,1 ${cx+1.5},${cy-3.2} Z" fill="#fde68a"/>`;
     }
 
@@ -1582,7 +1865,6 @@
       `;
     }
 
-    // Ensures all 12 Adult Celestials have both their regular eggs AND their Required Flex Eggs
     function ensureAdultCelestialsPopulated() {
       if (!MONSTER_DB.adults || MONSTER_DB.adults.length === 0) {
         MONSTER_DB.adults = JSON.parse(JSON.stringify(ADULT_CELESTIALS_REPAIR));
@@ -1629,13 +1911,12 @@
       });
     }
 
-    // Background JSONP resolver for any Rare/Epic Wublin or Adult Celestial sprites not yet in ./msm_assets/
-    function fetchWikiImageBatchJSONP(fileList) {
+    // Background JSONP helpers for MSM Wiki API
+    function callWikiJsonp(params) {
       return new Promise((resolve) => {
         const cbName = "msmWikiCB_" + Math.random().toString(36).slice(2);
-        const titlesParam = fileList.map(f => "File:" + f).join("|");
         const script = document.createElement("script");
-        const timeout = setTimeout(() => { cleanup(); resolve(); }, 7000);
+        const timeout = setTimeout(() => { cleanup(); resolve(null); }, 8000);
 
         function cleanup() {
           clearTimeout(timeout);
@@ -1645,40 +1926,55 @@
 
         window[cbName] = function(data) {
           cleanup();
-          try {
-            if (!data || !data.query) return resolve();
-            const rev = {};
-            const link = (from, to) => {
-              if (!rev[to]) rev[to] = new Set();
-              rev[to].add(from);
-            };
-            (data.query.normalized || []).forEach(n => link(n.from, n.to));
-            (data.query.redirects || []).forEach(r => {
-              link(r.from, r.to);
-              if (rev[r.from]) rev[r.from].forEach(o => link(o, r.to));
-            });
-
-            Object.values(data.query.pages || {}).forEach(page => {
-              if (page.imageinfo && page.imageinfo[0] && page.imageinfo[0].url) {
-                const cleanUrl = page.imageinfo[0].url.split("/revision/")[0];
-                const allKeys = new Set([page.title]);
-                if (rev[page.title]) rev[page.title].forEach(k => allKeys.add(k));
-                allKeys.forEach(k => {
-                  const stripped = k.replace(/^File:/i, "");
-                  imgMap[stripped] = cleanUrl;
-                  imgMap[stripped.replace(/\s+/g, "_")] = cleanUrl;
-                  imgMap[stripped.replace(/_/g, " ")] = cleanUrl;
-                });
-              }
-            });
-          } catch (e) {}
-          resolve();
+          resolve(data);
         };
 
-        script.src = `https://mysingingmonsters.fandom.com/api.php?action=query&redirects=1&titles=${encodeURIComponent(titlesParam)}&prop=imageinfo&iiprop=url&format=json&callback=${cbName}`;
-        script.onerror = () => { cleanup(); resolve(); };
+        const qs = Object.entries({ ...params, format: "json", callback: cbName })
+          .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+          .join("&");
+
+        script.src = `https://mysingingmonsters.fandom.com/api.php?${qs}`;
+        script.onerror = () => { cleanup(); resolve(null); };
         document.body.appendChild(script);
       });
+    }
+
+    async function fetchWikiImageBatchJSONP(fileList) {
+      const titlesParam = fileList.map(f => "File:" + f).join("|");
+      const data = await callWikiJsonp({
+        action: "query",
+        redirects: "1",
+        titles: titlesParam,
+        prop: "imageinfo",
+        iiprop: "url"
+      });
+      try {
+        if (!data || !data.query) return;
+        const rev = {};
+        const link = (from, to) => {
+          if (!rev[to]) rev[to] = new Set();
+          rev[to].add(from);
+        };
+        (data.query.normalized || []).forEach(n => link(n.from, n.to));
+        (data.query.redirects || []).forEach(r => {
+          link(r.from, r.to);
+          if (rev[r.from]) rev[r.from].forEach(o => link(o, r.to));
+        });
+
+        Object.values(data.query.pages || {}).forEach(page => {
+          if (page.imageinfo && page.imageinfo[0] && page.imageinfo[0].url) {
+            const cleanUrl = page.imageinfo[0].url.split("/revision/")[0];
+            const allKeys = new Set([page.title]);
+            if (rev[page.title]) rev[page.title].forEach(k => allKeys.add(k));
+            allKeys.forEach(k => {
+              const stripped = k.replace(/^File:/i, "");
+              imgMap[stripped] = cleanUrl;
+              imgMap[stripped.replace(/\s+/g, "_")] = cleanUrl;
+              imgMap[stripped.replace(/_/g, " ")] = cleanUrl;
+            });
+          }
+        });
+      } catch (e) {}
     }
 
     async function resolveMissingSpritesOnline() {
@@ -1716,6 +2012,12 @@
             }
           });
         }
+      });
+
+      // Also fetch core monster portraits for Breeding tab
+      Object.keys(BREEDING_DB).forEach(mName => {
+        const pFile = `${mName.replace(/\s+/g, "_")}.png`;
+        if (!imgMap[pFile]) needed.add(pFile);
       });
 
       const list = Array.from(needed);
@@ -1760,7 +2062,6 @@
       resolveMissingSpritesOnline();
     }
 
-    // Lookup monster definition & tier recipe
     function resolveMonsterSpec(tab, monsterId, tier = "common") {
       const base = (MONSTER_DB[tab] || []).find(m => m.id === monsterId);
       if (!base) return null;
@@ -1801,6 +2102,24 @@
       return `msm_assets/monsters/${monster.id}.png`;
     }
 
+    function getMonsterPortraitByName(monsterName) {
+      if (!monsterName) return "";
+      const cleanFile = `${monsterName.trim().replace(/\s+/g, "_")}.png`;
+      if (imgMap[cleanFile]) return imgMap[cleanFile];
+      if (EGG_IMAGES[monsterName]) return EGG_IMAGES[monsterName];
+      const baseClean = monsterName.trim().toLowerCase();
+      for (const tab of ["wublins", "celestials", "adults", "amber"]) {
+        const found = (MONSTER_DB[tab] || []).find(m =>
+          m.name.toLowerCase() === baseClean ||
+          (m.base_name && m.base_name.toLowerCase() === baseClean)
+        );
+        if (found) {
+          return getMonsterImgUrl(found, "common");
+        }
+      }
+      return `msm_assets/eggs/${safeFilename(monsterName)}.png`;
+    }
+
     function getEggImgUrl(eggName) {
       if (/flex/i.test(eggName)) return "";
       if (EGG_IMAGES[eggName]) return EGG_IMAGES[eggName];
@@ -1811,7 +2130,7 @@
       return `msm_assets/eggs/${safeFilename(eggName)}.png`;
     }
 
-    // Inventory Actions (Add, Clone, Pin, Tally, Fill, Clear, Remove)
+    // Inventory Actions
     function addToInventory(tab, monsterId, tier = "common", btnEl = null) {
       state.inventory.push({
         uid: makeUid(),
@@ -1824,9 +2143,7 @@
       saveState();
       updateHeaderCounts();
 
-      // Provide immediate feedback on the Monsterpedia button without losing scroll position
       if (btnEl) {
-        const origText = btnEl.textContent;
         btnEl.textContent = "Added!";
         setTimeout(() => { render(); }, 450);
       } else {
@@ -1930,10 +2247,17 @@
       render();
     }
 
+    function setBreedingQuery(name) {
+      breedingQuery = name;
+      render();
+      const inputEl = document.getElementById("breedingInput");
+      if (inputEl) inputEl.focus();
+    }
+
     function updateHeaderCounts() {
       const invBtn = document.getElementById("navInventoryBtn");
       const pediaBtn = document.getElementById("navMonsterpediaBtn");
-      if (invBtn) invBtn.textContent = `Active Inventory (${state.inventory.length})`;
+      if (invBtn) invBtn.textContent = `Inventory (${state.inventory.length})`;
       const totalCatalog = ["wublins", "celestials", "adults", "amber"].reduce((acc, t) => acc + (MONSTER_DB[t] || []).length, 0);
       if (pediaBtn) pediaBtn.textContent = totalCatalog > 0 ? `Monsterpedia (${totalCatalog})` : "Monsterpedia";
     }
@@ -1952,6 +2276,175 @@
       return html;
     }
 
+    // Lookup monster in BREEDING_DB (supports exact/case-insensitive match and Rare multi-element mapping)
+    function findBreedingEntry(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) return null;
+      const qLow = q.toLowerCase();
+
+      // Exact match in built-in breeding DB
+      const exactKey = Object.keys(BREEDING_DB).find(k => k.toLowerCase() === qLow);
+      if (exactKey) {
+        return { name: exactKey, ...BREEDING_DB[exactKey], isRareVariant: false };
+      }
+
+      // Check if it's a Rare variant of a known multi-element monster
+      if (qLow.startsWith("rare ")) {
+        const baseName = q.slice(5).trim();
+        const baseKey = Object.keys(BREEDING_DB).find(k => k.toLowerCase() === baseName.toLowerCase());
+        if (baseKey) {
+          const entry = BREEDING_DB[baseKey];
+          if (entry.combo) {
+            return {
+              name: `Rare ${baseKey}`,
+              kind: `Rare ${entry.kind}`,
+              islands: entry.islands,
+              combo: entry.combo,
+              alts: entry.alts || [],
+              isRareVariant: true,
+              note: `Multi-element Rares generally share the same breeding combination as ${baseKey} when available in the Market or promotions.`
+            };
+          }
+          return {
+            name: `Rare ${baseKey}`,
+            kind: `Rare ${entry.kind}`,
+            islands: entry.islands,
+            combo: null,
+            alts: [],
+            isRareVariant: true,
+            note: `Single-element Rares are typically bred using two Triple-Element monsters on that island that both share ${baseKey}'s element when available.`
+          };
+        }
+      }
+
+      // Check if it's a zapping/vessel monster in MONSTER_DB (Wublin, Celestial, Amber Vessel)
+      for (const tab of ["wublins", "celestials", "adults", "amber"]) {
+        const found = (MONSTER_DB[tab] || []).find(m => {
+          const n = m.name.toLowerCase();
+          return n === qLow || (m.base_name && m.base_name.toLowerCase() === qLow) ||
+            (tab === "wublins" && (`rare ${n}` === qLow || `epic ${n}` === qLow));
+        });
+        if (found) {
+          const tabLabel = {
+            wublins: "Wublin Island",
+            celestials: "Celestial Island",
+            adults: "Celestial Island (Ascension)",
+            amber: "Amber Island Vessel"
+          }[tab];
+          return {
+            name: qLow.startsWith("rare ") ? `Rare ${found.name}` : (qLow.startsWith("epic ") ? `Epic ${found.name}` : found.name),
+            kind: "Zap / Vessel",
+            islands: tabLabel,
+            isZapMonster: true,
+            zapTab: tab,
+            zapMonsterId: found.id,
+            zapTier: qLow.startsWith("rare ") ? "rare" : (qLow.startsWith("epic ") ? "epic" : "common"),
+            combo: null,
+            note: "This monster is awakened by zapping eggs into its statue or vessel rather than breeding. Add it from Monsterpedia to track its required eggs."
+          };
+        }
+      }
+
+      return null;
+    }
+
+    // Live MSM Wiki API fallback lookup for Magicals, Epics, Double Ethereals, Aux Seasonals, etc.
+    async function lookupBreedingOnWiki(rawName) {
+      const cleanName = rawName.trim();
+      if (!cleanName) return;
+      const cacheKey = cleanName.toLowerCase();
+      breedingWikiCache[cacheKey] = { loading: true, title: cleanName, combos: [], note: "", notFound: false };
+      render();
+
+      const data = await callWikiJsonp({
+        action: "parse",
+        page: cleanName,
+        redirects: "1",
+        prop: "text"
+      });
+
+      if (!data || !data.parse || !data.parse.text || !data.parse.text["*"]) {
+        breedingWikiCache[cacheKey] = {
+          loading: false,
+          title: cleanName,
+          combos: [],
+          notFound: true,
+          note: "Could not find a matching Wiki page or the Wiki request timed out."
+        };
+        render();
+        return;
+      }
+
+      const pageTitle = data.parse.title || cleanName;
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(data.parse.text["*"], "text/html");
+
+      // Scan Breeding heading / paragraph / infobox for "Parent A + Parent B" pairs
+      const combos = [];
+      const seenCombos = new Set();
+      const addCombo = (a, b) => {
+        const p1 = a.trim().replace(/\s+/g, " ");
+        const p2 = b.trim().replace(/\s+/g, " ");
+        if (!p1 || !p2 || p1.length > 35 || p2.length > 35) return;
+        const sig = `${p1.toLowerCase()}+${p2.toLowerCase()}`;
+        if (!seenCombos.has(sig)) {
+          seenCombos.add(sig);
+          combos.push([p1, p2]);
+        }
+      };
+
+      // Method 1: Check Infobox rows containing "Breed"
+      doc.querySelectorAll(".portable-infobox .pi-data").forEach(row => {
+        const label = (row.querySelector(".pi-data-label")?.textContent || "").toLowerCase();
+        if (label.includes("breed") || label.includes("comb")) {
+          const valEl = row.querySelector(".pi-data-value");
+          if (!valEl) return;
+          const text = valEl.textContent.replace(/\s+/g, " ");
+          const matches = text.matchAll(/([A-Za-z][A-Za-z0-9'\-\s]{1,28}?)\s*\+\s*([A-Za-z][A-Za-z0-9'\-\s]{1,28}?)(?=[,;|\(\/]|$)/g);
+          for (const m of matches) addCombo(m[1], m[2]);
+        }
+      });
+
+      // Method 2: Check HTML under the "Breeding" section heading
+      if (combos.length === 0) {
+        const headings = Array.from(doc.querySelectorAll("h2, h3"));
+        const breedHead = headings.find(h => /breeding/i.test(h.textContent));
+        if (breedHead) {
+          let node = breedHead.nextElementSibling;
+          let hops = 0;
+          while (node && hops < 8 && !/^H[23]$/.test(node.tagName)) {
+            const text = node.textContent.replace(/\s+/g, " ");
+            const matches = text.matchAll(/\b([A-Z][A-Za-z0-9'\-]+(?:\s+[A-Z][A-Za-z0-9'\-]+){0,2})\s*\+\s*([A-Z][A-Za-z0-9'\-]+(?:\s+[A-Z][A-Za-z0-9'\-]+){0,2})\b/g);
+            for (const m of matches) addCombo(m[1], m[2]);
+            node = node.nextElementSibling;
+            hops++;
+          }
+        }
+      }
+
+      if (combos.length > 0) {
+        const parentFiles = new Set();
+        combos.forEach(([a, b]) => {
+          parentFiles.add(`${a.replace(/\s+/g, "_")}.png`);
+          parentFiles.add(`${b.replace(/\s+/g, "_")}.png`);
+        });
+        parentFiles.add(`${pageTitle.replace(/\s+/g, "_")}.png`);
+        await fetchWikiImageBatchJSONP(Array.from(parentFiles));
+        try { localStorage.setItem(IMG_MAP_KEY, JSON.stringify(imgMap)); } catch (e) {}
+      }
+
+      breedingWikiCache[cacheKey] = {
+        loading: false,
+        title: pageTitle,
+        combos,
+        notFound: combos.length === 0,
+        note: combos.length > 0
+          ? "Parsed from the My Singing Monsters Wiki page. Verify on the linked page if multiple island variants exist."
+          : "Opened the Wiki page, but no standard Parent + Parent combo was detected in its breeding section."
+      };
+      render();
+    }
+
     // ============================================================
     // RENDER: ACTIVE INVENTORY VIEW
     // ============================================================
@@ -1961,10 +2454,8 @@
       const pinnedOnlyVal = !!document.getElementById("filterActiveOnly")?.checked;
       const hideDoneVal = !!document.getElementById("hideCompleted")?.checked;
 
-      // Filter inventory by selected island filter
       const islandFiltered = state.inventory.filter(item => invIslandFilter === "all" || item.tab === invIslandFilter);
 
-      // Compute aggregated Remaining Eggs Needed across incomplete inventory items
       const neededMap = {};
       let activeIncompleteCount = 0;
 
@@ -1994,14 +2485,13 @@
             return `
               <span class="queue-pill">
                 ${eggUrl ? `<img class="queue-egg-img" src="${eggUrl}" alt="" onerror="this.style.display='none'" />` : ""}
-                <span class="msm-label-text" style="font-size:0.8rem;">${eggName}</span>
+                <span class="msm-label-text" style="font-size:0.8rem;">${escapeHtml(eggName)}</span>
                 <span class="sale-badge">x${rem}</span>
               </span>
             `;
           }).join("")
         : `<span style="font-size:0.84rem; color:#d9b89c; font-weight:600;">No remaining eggs needed for this filter. Add statues from the Monsterpedia to populate your breeding list.</span>`;
 
-      // Count how many copies of each (tab + monsterId + tier) exist so identical copies get #1, #2 badges
       const groupTotals = {};
       const groupSeen = {};
       state.inventory.forEach(item => {
@@ -2056,7 +2546,6 @@
         });
       });
 
-      // Pinned statues float to the top; both pinned and unpinned share the same sort rule
       enriched.sort((a, b) => {
         if (a.item.pinned !== b.item.pinned) {
           return a.item.pinned ? -1 : 1;
@@ -2090,7 +2579,7 @@
             `).join("")}
           </div>
           <div class="filter-group">
-            <input type="text" class="search-box" id="searchInput" value="${searchVal.replace(/"/g, "&quot;")}" placeholder="Search active statues or eggs..." oninput="render()" />
+            <input type="text" class="search-box" id="searchInput" value="${escapeHtml(searchVal)}" placeholder="Search active statues or eggs..." oninput="render()" />
             <select class="sort-select" id="sortSelect" onchange="render()">
               <option value="req_asc" ${sortVal === "req_asc" ? "selected" : ""}>Sort: Required Eggs (Low to High)</option>
               <option value="pct_asc" ${sortVal === "pct_asc" ? "selected" : ""}>Sort: Progress (0% to 100%)</option>
@@ -2161,7 +2650,7 @@
           const done = cur >= req;
           const isFlexEgg = /flex/i.test(eggName);
           const eggImgUrl = getEggImgUrl(eggName);
-          const safeEgg = eggName.replace(/'/g, "\\'");
+          const safeEgg = escapeJsStr(eggName);
           const uid = `${item.uid}_${eggIdx}`;
 
           let displayEggLabel = eggName;
@@ -2178,7 +2667,7 @@
                 <div class="egg-stage">
                   <div class="egg-sprite-wrap">
                     ${buildEggSVG(eggName, uid)}
-                    ${!isFlexEgg && eggImgUrl ? `<img class="egg-img" src="${eggImgUrl}" alt="" loading="lazy"
+                    ${!isFlexEgg && eggImgUrl ? `<img class="egg-img" src="${escapeHtml(eggImgUrl)}" alt="" loading="lazy"
                          onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'"
                          onerror="this.style.display='none'" />` : ""}
                     <svg class="egg-scribble" viewBox="0 0 40 44">
@@ -2188,7 +2677,7 @@
                   </div>
                 </div>
                 <span class="egg-counter-badge">${cur}/${req}</span>
-                <div class="egg-name-label msm-label-text">${displayEggLabel}</div>
+                <div class="egg-name-label msm-label-text">${escapeHtml(displayEggLabel)}</div>
                 <div class="tally-row">${formatTalliesHTML(cur)}</div>
               </div>
 
@@ -2205,17 +2694,17 @@
           <div class="monster-pedestal-col">
             <div class="pedestal-left-wrap">
               <div class="market-portrait-frame">
-                <img class="monster-img" src="${spec.imgUrl}" alt="${spec.name}" loading="lazy"
-                     onerror="if('${spec.fallbackImgUrl}' && this.src !== '${spec.fallbackImgUrl}'){this.src='${spec.fallbackImgUrl}';}else{this.style.display='none';}" />
+                <img class="monster-img" src="${escapeHtml(spec.imgUrl)}" alt="${escapeHtml(spec.name)}" loading="lazy"
+                     onerror="if('${escapeJsStr(spec.fallbackImgUrl)}' && this.src !== '${escapeJsStr(spec.fallbackImgUrl)}'){this.src='${escapeJsStr(spec.fallbackImgUrl)}';}else{this.style.display='none';}" />
                 ${copyTotal > 1 ? `<span class="sale-badge copy-number-tag">#${copyIndex}</span>` : ""}
               </div>
               <div style="width:100%;">
                 <div class="wooden-nameplate">
-                  <div class="monster-title msm-label-text">${displayTitle}</div>
+                  <div class="monster-title msm-label-text">${escapeHtml(displayTitle)}</div>
                 </div>
                 <div class="meta-badges-stack">
                   <span class="sale-badge">${totalReq} Eggs</span>
-                  ${cleanedTime ? `<span class="sale-badge">${cleanedTime}</span>` : ""}
+                  ${cleanedTime ? `<span class="sale-badge">${escapeHtml(cleanedTime)}</span>` : ""}
                 </div>
               </div>
             </div>
@@ -2257,7 +2746,7 @@
     }
 
     // ============================================================
-    // RENDER: MONSTERPEDIA VIEW (BOOK OF MONSTERS / CATALOG)
+    // RENDER: MONSTERPEDIA VIEW
     // ============================================================
     function renderMonsterpediaView(container) {
       const searchVal = (document.getElementById("searchInput")?.value || "");
@@ -2282,7 +2771,6 @@
         if (!searchLow) return true;
         const matchName = spec.name.toLowerCase().includes(searchLow) || m.name.toLowerCase().includes(searchLow);
         const matchEgg = spec.eggs.some(([e]) => e.toLowerCase().includes(searchLow));
-        // Also search Rare/Epic egg requirements if user searches a Rare/Epic egg on Wublins
         const matchRareEgg = m.variants?.rare?.eggs?.some(([e]) => e.toLowerCase().includes(searchLow));
         const matchEpicEgg = m.variants?.epic?.eggs?.some(([e]) => e.toLowerCase().includes(searchLow));
         return matchName || matchEgg || matchRareEgg || matchEpicEgg;
@@ -2308,7 +2796,7 @@
             `).join("")}
           </div>
           <div class="filter-group">
-            <input type="text" class="search-box" id="searchInput" value="${searchVal.replace(/"/g, "&quot;")}" placeholder="Search Monsterpedia by monster or egg..." oninput="render()" />
+            <input type="text" class="search-box" id="searchInput" value="${escapeHtml(searchVal)}" placeholder="Search Monsterpedia by monster or egg..." oninput="render()" />
             <select class="sort-select" id="sortSelect" onchange="render()">
               <option value="req_asc" ${sortVal === "req_asc" ? "selected" : ""}>Sort: Required Eggs (Low to High)</option>
               <option value="req_desc" ${sortVal === "req_desc" ? "selected" : ""}>Sort: Required Eggs (High to Low)</option>
@@ -2352,12 +2840,12 @@
             <div class="pedia-mini-egg">
               <div class="pedia-mini-egg-icon">
                 ${buildEggSVG(eggName, uid)}
-                ${!isFlexEgg && eggImgUrl ? `<img src="${eggImgUrl}" alt="" loading="lazy"
+                ${!isFlexEgg && eggImgUrl ? `<img src="${escapeHtml(eggImgUrl)}" alt="" loading="lazy"
                      onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'"
                      onerror="this.style.display='none'" />` : ""}
               </div>
               <div class="pedia-mini-egg-text">
-                <span>${shortLabel}</span>
+                <span>${escapeHtml(shortLabel)}</span>
                 <span style="color:#ffd166;">x${req}</span>
               </div>
             </div>
@@ -2367,16 +2855,16 @@
         card.innerHTML = `
           <div class="pedia-card-top">
             <div class="pedia-portrait">
-              <img src="${spec.imgUrl}" alt="${spec.name}" loading="lazy"
-                   onerror="if('${spec.fallbackImgUrl}' && this.src !== '${spec.fallbackImgUrl}'){this.src='${spec.fallbackImgUrl}';}else{this.style.display='none';}" />
+              <img src="${escapeHtml(spec.imgUrl)}" alt="${escapeHtml(spec.name)}" loading="lazy"
+                   onerror="if('${escapeJsStr(spec.fallbackImgUrl)}' && this.src !== '${escapeJsStr(spec.fallbackImgUrl)}'){this.src='${escapeJsStr(spec.fallbackImgUrl)}';}else{this.style.display='none';}" />
             </div>
             <div class="pedia-info">
               <div class="wooden-nameplate">
-                <div class="monster-title msm-label-text">${spec.name}</div>
+                <div class="monster-title msm-label-text">${escapeHtml(spec.name)}</div>
               </div>
               <div class="meta-badges-stack" style="justify-content:flex-start;">
                 <span class="sale-badge">${totalReq} Eggs</span>
-                ${cleanedTime ? `<span class="sale-badge">${cleanedTime}</span>` : ""}
+                ${cleanedTime ? `<span class="sale-badge">${escapeHtml(cleanedTime)}</span>` : ""}
                 ${ownedCount > 0 ? `<span class="green-pill-badge">In Inventory: ${ownedCount}</span>` : ""}
               </div>
             </div>
@@ -2398,27 +2886,295 @@
       });
     }
 
+    // ============================================================
+    // RENDER: BREEDING COMBINATION LOOKUP TAB
+    // ============================================================
+    function renderBreedingView(container) {
+      // Gather unique remaining egg names from the user's Active Inventory for quick-pick chips
+      const neededEggSet = new Map();
+      state.inventory.forEach(item => {
+        const spec = resolveMonsterSpec(item.tab, item.monsterId, item.tier);
+        if (!spec) return;
+        spec.eggs.forEach(([eggName, req]) => {
+          const cur = Math.min(req, (item.tallies && item.tallies[eggName]) || 0);
+          const rem = req - cur;
+          if (rem > 0 && !/flex/i.test(eggName)) {
+            neededEggSet.set(eggName, (neededEggSet.get(eggName) || 0) + rem);
+          }
+        });
+      });
+
+      const neededChips = Array.from(neededEggSet.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 14);
+
+      const qTrim = breedingQuery.trim();
+      const qLow = qTrim.toLowerCase();
+
+      // Autocomplete matching suggestions from BREEDING_DB
+      const suggestions = qTrim
+        ? Object.keys(BREEDING_DB).filter(k => k.toLowerCase().includes(qLow)).slice(0, 12)
+        : [];
+
+      const exactEntry = qTrim ? findBreedingEntry(qTrim) : null;
+      const wikiCacheEntry = qTrim ? breedingWikiCache[qLow] : null;
+
+      let resultHTML = "";
+
+      if (!qTrim) {
+        const quickSample = ["Entbrat", "Deedge", "Riff", "Shellbeat", "Quarrister", "T-Rox", "Bowgart", "Furcorn", "Fwog", "Tring", "Sneyser", "Ghazt"];
+        resultHTML = `
+          <div class="empty-status-board">
+            <div class="msm-label-text" style="font-size:1.15rem;">Search Any Monster for Its Breeding Combination</div>
+            <p style="color:#f5dec9; font-size:0.88rem; max-width:560px;">
+              Built-in instant combos cover Natural, Fire, core Ethereal, core Seasonal, Shugabush, and Natural Mythical monsters. For Magicals, Epics, or Aux Seasonals, use the Wiki lookup button after typing a name.
+            </p>
+            <div class="breeding-chips-wrap" style="justify-content:center;">
+              ${quickSample.map(name => `
+                <button class="breeding-chip" onclick="setBreedingQuery('${escapeJsStr(name)}')">${escapeHtml(name)}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (exactEntry) {
+        const targetImg = getMonsterPortraitByName(exactEntry.name.replace(/^Rare\s+/i, ""));
+        const targetSvg = buildEggSVG(exactEntry.name, "breed_main");
+
+        let bodyHTML = "";
+        if (exactEntry.isZapMonster) {
+          bodyHTML = `
+            <div class="breeding-note-box">${escapeHtml(exactEntry.note)}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="game-btn game-btn-green" onclick="addToInventory('${exactEntry.zapTab}', '${exactEntry.zapMonsterId}', '${exactEntry.zapTier}', this)">
+                + Add ${escapeHtml(exactEntry.name)} to Inventory
+              </button>
+              <button class="game-btn game-btn-wood" onclick="pediaTab='${exactEntry.zapTab}'; switchViewMode('monsterpedia');">
+                View in Monsterpedia
+              </button>
+            </div>
+          `;
+        } else if (exactEntry.combo) {
+          const [p1, p2] = exactEntry.combo;
+          const p1Img = getMonsterPortraitByName(p1);
+          const p2Img = getMonsterPortraitByName(p2);
+
+          bodyHTML = `
+            <div class="breeding-combo-well">
+              <div class="parent-card" onclick="setBreedingQuery('${escapeJsStr(p1)}')" title="View breeding combo for ${escapeHtml(p1)}">
+                <div class="parent-img-box">
+                  ${buildEggSVG(p1, "p1_svg")}
+                  ${p1Img ? `<img src="${escapeHtml(p1Img)}" alt="${escapeHtml(p1)}" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />` : ""}
+                </div>
+                <span class="msm-label-text" style="font-size:0.86rem;">${escapeHtml(p1)}</span>
+              </div>
+
+              <span class="combo-symbol">+</span>
+
+              <div class="parent-card" onclick="setBreedingQuery('${escapeJsStr(p2)}')" title="View breeding combo for ${escapeHtml(p2)}">
+                <div class="parent-img-box">
+                  ${buildEggSVG(p2, "p2_svg")}
+                  ${p2Img ? `<img src="${escapeHtml(p2Img)}" alt="${escapeHtml(p2)}" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />` : ""}
+                </div>
+                <span class="msm-label-text" style="font-size:0.86rem;">${escapeHtml(p2)}</span>
+              </div>
+            </div>
+
+            ${exactEntry.alts && exactEntry.alts.length > 0 ? `
+              <div class="alt-combos-well">
+                <span class="chip-strip-label">Alternative Combinations</span>
+                <div class="alt-combo-list">
+                  ${exactEntry.alts.map(([a1, a2]) => `
+                    <span class="alt-combo-pill">
+                      <span style="cursor:pointer; text-decoration:underline;" onclick="setBreedingQuery('${escapeJsStr(a1)}')">${escapeHtml(a1)}</span>
+                      <span style="color:#ffd166;">+</span>
+                      <span style="cursor:pointer; text-decoration:underline;" onclick="setBreedingQuery('${escapeJsStr(a2)}')">${escapeHtml(a2)}</span>
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${exactEntry.note ? `<div class="breeding-note-box">${escapeHtml(exactEntry.note)}</div>` : ""}
+          `;
+        } else {
+          bodyHTML = `<div class="breeding-note-box">${escapeHtml(exactEntry.note)}</div>`;
+        }
+
+        const wikiUrl = `https://mysingingmonsters.fandom.com/wiki/${encodeURIComponent(exactEntry.name.replace(/\s+/g, "_"))}`;
+
+        resultHTML = `
+          <article class="breeding-result-board">
+            <div class="breeding-header-row">
+              <div class="market-portrait-frame" style="width:86px; height:86px;">
+                ${targetSvg}
+                ${targetImg ? `<img class="monster-img" style="width:72px; height:72px; position:relative; z-index:2;" src="${escapeHtml(targetImg)}" alt="${escapeHtml(exactEntry.name)}" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />` : ""}
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+                <div class="wooden-nameplate" style="width:fit-content; max-width:100%;">
+                  <div class="monster-title msm-label-text" style="font-size:1.25rem; justify-content:flex-start;">${escapeHtml(exactEntry.name)}</div>
+                </div>
+                <div class="meta-badges-stack" style="justify-content:flex-start;">
+                  <span class="gold-pill-badge">${escapeHtml(exactEntry.kind)}</span>
+                  <span class="sale-badge">${escapeHtml(exactEntry.islands)}</span>
+                </div>
+              </div>
+              <a class="game-btn" href="${wikiUrl}" target="_blank" rel="noopener noreferrer">Open Wiki</a>
+            </div>
+            ${bodyHTML}
+          </article>
+        `;
+      } else if (wikiCacheEntry && wikiCacheEntry.loading) {
+        resultHTML = `
+          <div class="empty-status-board">
+            <div class="msm-label-text">Checking My Singing Monsters Wiki for "${escapeHtml(qTrim)}"...</div>
+          </div>
+        `;
+      } else if (wikiCacheEntry && !wikiCacheEntry.notFound && wikiCacheEntry.combos.length > 0) {
+        const [primaryA, primaryB] = wikiCacheEntry.combos[0];
+        const alts = wikiCacheEntry.combos.slice(1);
+        const targetImg = getMonsterPortraitByName(wikiCacheEntry.title);
+        const p1Img = getMonsterPortraitByName(primaryA);
+        const p2Img = getMonsterPortraitByName(primaryB);
+        const wikiUrl = `https://mysingingmonsters.fandom.com/wiki/${encodeURIComponent(wikiCacheEntry.title.replace(/\s+/g, "_"))}`;
+
+        resultHTML = `
+          <article class="breeding-result-board">
+            <div class="breeding-header-row">
+              <div class="market-portrait-frame" style="width:86px; height:86px;">
+                ${buildEggSVG(wikiCacheEntry.title, "wiki_main")}
+                ${targetImg ? `<img class="monster-img" style="width:72px; height:72px; position:relative; z-index:2;" src="${escapeHtml(targetImg)}" alt="" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />` : ""}
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
+                <div class="wooden-nameplate" style="width:fit-content; max-width:100%;">
+                  <div class="monster-title msm-label-text" style="font-size:1.25rem; justify-content:flex-start;">${escapeHtml(wikiCacheEntry.title)}</div>
+                </div>
+                <div class="meta-badges-stack" style="justify-content:flex-start;">
+                  <span class="green-pill-badge">From MSM Wiki</span>
+                </div>
+              </div>
+              <a class="game-btn" href="${wikiUrl}" target="_blank" rel="noopener noreferrer">Open Wiki</a>
+            </div>
+
+            <div class="breeding-combo-well">
+              <div class="parent-card" onclick="setBreedingQuery('${escapeJsStr(primaryA)}')">
+                <div class="parent-img-box">
+                  ${buildEggSVG(primaryA, "wp1")}
+                  ${p1Img ? `<img src="${escapeHtml(p1Img)}" alt="" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />` : ""}
+                </div>
+                <span class="msm-label-text" style="font-size:0.86rem;">${escapeHtml(primaryA)}</span>
+              </div>
+              <span class="combo-symbol">+</span>
+              <div class="parent-card" onclick="setBreedingQuery('${escapeJsStr(primaryB)}')">
+                <div class="parent-img-box">
+                  ${buildEggSVG(primaryB, "wp2")}
+                  ${p2Img ? `<img src="${escapeHtml(p2Img)}" alt="" onload="if(this.previousElementSibling)this.previousElementSibling.style.display='none'" onerror="this.style.display='none'" />` : ""}
+                </div>
+                <span class="msm-label-text" style="font-size:0.86rem;">${escapeHtml(primaryB)}</span>
+              </div>
+            </div>
+
+            ${alts.length > 0 ? `
+              <div class="alt-combos-well">
+                <span class="chip-strip-label">Other Combos Found on Wiki</span>
+                <div class="alt-combo-list">
+                  ${alts.map(([a1, a2]) => `
+                    <span class="alt-combo-pill">
+                      <span style="cursor:pointer; text-decoration:underline;" onclick="setBreedingQuery('${escapeJsStr(a1)}')">${escapeHtml(a1)}</span>
+                      <span style="color:#ffd166;">+</span>
+                      <span style="cursor:pointer; text-decoration:underline;" onclick="setBreedingQuery('${escapeJsStr(a2)}')">${escapeHtml(a2)}</span>
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="breeding-note-box">${escapeHtml(wikiCacheEntry.note)}</div>
+          </article>
+        `;
+      } else {
+        const directWikiUrl = `https://mysingingmonsters.fandom.com/wiki/${encodeURIComponent(qTrim.replace(/\s+/g, "_"))}`;
+        resultHTML = `
+          <div class="empty-status-board">
+            <div class="msm-label-text" style="font-size:1.08rem;">No Built-In Match for "${escapeHtml(qTrim)}"</div>
+            <p style="color:#f5dec9; font-size:0.88rem; max-width:540px;">
+              ${wikiCacheEntry ? escapeHtml(wikiCacheEntry.note) : "If this is a Magical, Epic, Double Ethereal, or Aux Seasonal monster, look it up on the MSM Wiki directly."}
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+              <button class="game-btn game-btn-green" onclick="lookupBreedingOnWiki('${escapeJsStr(qTrim)}')">
+                Look Up on MSM Wiki
+              </button>
+              <a class="game-btn game-btn-wood" href="${directWikiUrl}" target="_blank" rel="noopener noreferrer">
+                Open Wiki Page
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <section class="controls-frame">
+          <div class="breeding-search-row">
+            <input type="text" class="search-box" id="breedingInput" value="${escapeHtml(breedingQuery)}"
+                   placeholder="Type a monster name (e.g. T-Rox, Shellbeat, Ghazt, Punkleton)..."
+                   oninput="breedingQuery = this.value; render();"
+                   onkeydown="if(event.key==='Enter' && !findBreedingEntry(this.value)){ lookupBreedingOnWiki(this.value); }" />
+            ${qTrim ? `<button class="game-btn" onclick="setBreedingQuery('')">Clear</button>` : ""}
+            ${qTrim && !exactEntry ? `<button class="game-btn game-btn-green" onclick="lookupBreedingOnWiki('${escapeJsStr(qTrim)}')">Look Up on Wiki</button>` : ""}
+          </div>
+
+          ${suggestions.length > 0 && !exactEntry ? `
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span class="chip-strip-label">Matching Monsters</span>
+              <div class="breeding-chips-wrap">
+                ${suggestions.map(s => `
+                  <button class="breeding-chip" onclick="setBreedingQuery('${escapeJsStr(s)}')">${escapeHtml(s)}</button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${neededChips.length > 0 ? `
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span class="chip-strip-label">Needed by Your Active Inventory</span>
+              <div class="breeding-chips-wrap">
+                ${neededChips.map(([eggName, rem]) => `
+                  <button class="breeding-chip" onclick="setBreedingQuery('${escapeJsStr(eggName)}')">
+                    <span>${escapeHtml(eggName)}</span>
+                    <span class="sale-badge" style="font-size:0.68rem; padding:0 6px;">x${rem}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </section>
+
+        ${resultHTML}
+      `;
+    }
+
     function render() {
       updateHeaderCounts();
       const mainContainer = document.getElementById("mainContainer");
 
-      // Preserve search input focus & cursor position across re-renders
       const activeEl = document.activeElement;
-      const wasSearchFocused = activeEl && activeEl.id === "searchInput";
-      const selStart = wasSearchFocused ? activeEl.selectionStart : null;
-      const selEnd = wasSearchFocused ? activeEl.selectionEnd : null;
+      const focusedId = activeEl ? activeEl.id : null;
+      const trackFocus = focusedId === "searchInput" || focusedId === "breedingInput";
+      const selStart = trackFocus ? activeEl.selectionStart : null;
+      const selEnd = trackFocus ? activeEl.selectionEnd : null;
 
       if (viewMode === "inventory") {
         renderInventoryView(mainContainer);
-      } else {
+      } else if (viewMode === "monsterpedia") {
         renderMonsterpediaView(mainContainer);
+      } else {
+        renderBreedingView(mainContainer);
       }
 
-      if (wasSearchFocused) {
-        const newSearch = document.getElementById("searchInput");
-        if (newSearch) {
-          newSearch.focus();
-          if (selStart !== null) newSearch.setSelectionRange(selStart, selEnd);
+      if (trackFocus) {
+        const nextEl = document.getElementById(focusedId);
+        if (nextEl) {
+          nextEl.focus();
+          if (selStart !== null) nextEl.setSelectionRange(selStart, selEnd);
         }
       }
     }
